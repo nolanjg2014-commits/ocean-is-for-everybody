@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#062b3a">
+<title>Ocean is for Everybody</title>
+<style>
+:root{--navy:#062b3a;--navy2:#0b4050;--teal:#20c6b4;--aqua:#b9f3eb;--white:#f7fcfd;--muted:#b7d0d5;--line:#245666;--gold:#ffd166;--red:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#041e2b,#083b4b 55%,#062b3a);color:var(--white);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:20px 16px 50px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:var(--teal);display:grid;place-items:center;color:var(--navy);font-size:26px;font-weight:900}.brand h1{font-size:clamp(21px,4vw,30px);margin:0;line-height:1.05}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.pill{border:1px solid var(--line);background:#0b4050;border-radius:99px;padding:8px 12px;color:var(--aqua);font-size:12px}
+.searchbar{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}.searchbar input{flex:1;min-width:180px}.field{background:#f7fcfd;color:#092e3b;border:0;border-radius:12px;padding:12px 14px;min-height:46px}.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--teal);color:#042b37;font-weight:750}.btn.secondary{background:#164f60;color:white;border:1px solid #397487}.btn.small{padding:8px 11px;font-size:13px;min-height:36px}
+.status{color:var(--muted);font-size:13px;min-height:20px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.card{background:rgba(9,55,69,.94);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 8px 26px #00192333}.today{grid-column:span 12}.half{grid-column:span 6}.third{grid-column:span 4}.full{grid-column:span 12}
+.card h2,.card h3{margin:0 0 10px}.card h2{font-size:19px}.card h3{font-size:16px}.muted{color:var(--muted)}.big{font-size:34px;font-weight:800;letter-spacing:-1px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.metric{background:#0c4656;border-radius:13px;padding:12px}.metric strong{display:block;font-size:20px}.metric span{font-size:12px;color:var(--muted)}
+.locationline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}.tab{border:1px solid #397487;background:#0b4050;color:#dffaf7;border-radius:99px;padding:10px 14px;font-weight:650}.tab.active{background:var(--teal);color:#042b37;border-color:var(--teal)}
+.activity{grid-column:span 12}.activity-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.badge{border-radius:99px;padding:7px 12px;font-weight:850;font-size:12px;letter-spacing:.04em}.go{background:#b9f3d1;color:#06452a}.caution{background:#ffe6a3;color:#563800}.nogo{background:#ffd0d0;color:#6c1717}.score{font-size:38px;font-weight:850}.score small{font-size:14px;color:var(--muted);font-weight:500}
+ul{padding-left:20px;margin:8px 0;color:#e3f4f6}li{margin:5px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.forecast{overflow-x:auto}.hours{display:flex;gap:9px;padding:4px 0 10px;min-width:max-content}.hour{width:110px;background:#0c4656;border-radius:12px;padding:10px;font-size:12px}.hour strong{display:block;font-size:16px;margin:4px 0}.dayrow{display:grid;grid-template-columns:1fr repeat(3,minmax(60px,90px));gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.dayrow span:not(:first-child){text-align:right}.tidechart{width:100%;height:125px;display:block;background:#0c4656;border-radius:12px;margin-top:8px}
+.tip{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid #79b9c5;color:var(--aqua);font-size:12px;margin-left:4px;cursor:help;position:relative}.tip:focus:after,.tip:hover:after{content:attr(data-tip);position:absolute;z-index:5;bottom:25px;left:50%;transform:translateX(-50%);width:220px;background:#f7fcfd;color:#082f3c;padding:10px;border-radius:9px;font-size:12px;font-weight:500;box-shadow:0 4px 18px #001923}
+footer{margin-top:18px;color:var(--muted);font-size:12px}.favlist{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.fav{background:#164f60;border:1px solid #397487;border-radius:99px;padding:7px 10px;color:white;font-size:12px}.empty{color:var(--muted);font-size:13px}
+@media(max-width:720px){.half,.third{grid-column:span 12}.metrics{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.shell{padding:14px 12px 36px}.card{padding:14px}.dayrow{grid-template-columns:1fr repeat(3,64px)}}
+</style>
+</head>
+<body><main class="shell">
+<header><div class="brand"><div class="logo">〰</div><div><h1>Ocean is for Everybody</h1><p>Know the water. Respect the ocean. Have a safer day.</p></div></div><span class="pill">100% free · No account · No ads</span></header>
+<div class="searchbar"><input id="search" class="field" placeholder="Search a beach, city, or ZIP code" aria-label="Search beach, city or ZIP code"><button class="btn" id="searchBtn">Find spot</button><button class="btn secondary" id="gpsBtn">◎ Use my location</button></div>
+<p class="status" id="status" aria-live="polite">Finding your local ocean conditions…</p>
+<section class="grid">
+<div class="card today">
+ <div class="locationline"><div><div class="muted" id="place">Your ocean snapshot</div><h2 style="font-size:23px;margin:3px 0" id="todayTitle">Today at the water</h2><div class="muted" id="updated">Sample conditions shown until live data loads.</div></div><button class="btn secondary small" id="favBtn">☆ Save spot</button></div>
+ <div class="metrics">
+  <div class="metric"><span>Swell height <i class="tip" tabindex="0" data-tip="Swell is organized wave energy travelling across the ocean. Height is the estimated significant wave height.">?</i></span><strong id="swell">—</strong><span id="swellUnit">feet</span></div>
+  <div class="metric"><span>Swell period <i class="tip" tabindex="0" data-tip="The time between successive wave crests. Longer-period swell can carry more energy and break more powerfully.">?</i></span><strong id="period">—</strong><span>seconds</span></div>
+  <div class="metric"><span>Wind</span><strong id="wind">—</strong><span id="windDir">direction</span></div>
+  <div class="metric"><span>Water temperature</span><strong id="water">—</strong><span id="waterUnit">°F</span></div>
+  <div class="metric"><span>Air temperature</span><strong id="air">—</strong><span id="airUnit">°F</span></div>
+  <div class="metric"><span>Swell direction</span><strong id="direction">—</strong><span>degrees / compass</span></div>
+  <div class="metric"><span>Recent rainfall</span><strong id="rain">—</strong><span>past 24 hours</span></div>
+  <div class="metric"><span>Underwater visibility</span><strong id="vis">—</strong><span id="visRating">estimated range</span></div>
+ </div>
+</div>
+<div class="card half"><h2>Tides <i class="tip" tabindex="0" data-tip="Tides are the regular rise and fall of sea level, mainly driven by the Moon and Sun. Local timing and height vary by coast and inlet.">?</i></h2><div class="two"><div><div class="muted">Next high</div><strong id="high">Unavailable</strong></div><div><div class="muted">Next low</div><strong id="low">Unavailable</strong></div></div><svg class="tidechart" id="tideChart" viewBox="0 0 500 125" preserveAspectRatio="none" role="img" aria-label="Tide timeline"><path d="M0 75 Q60 10 125 65 T250 65 T375 65 T500 65" fill="none" stroke="#20c6b4" stroke-width="3"/></svg><p class="muted" id="tideNote" style="font-size:12px">Tide predictions depend on nearby NOAA station coverage.</p></div>
+<div class="card half"><h2>7-day outlook</h2><div class="muted" style="font-size:12px;margin-bottom:7px">Daily daytime snapshot · forecast data when available</div><div id="days"></div></div>
+<div class="card full"><h2>Hourly forecast</h2><div class="muted" style="font-size:12px;margin-bottom:8px">Next 24 hours · local time</div><div class="forecast"><div class="hours" id="hours"></div></div></div>
+</section>
+<div class="tabs" role="tablist" aria-label="Ocean activity"><button class="tab active" data-tab="spearfishing" role="tab">Spearfishing</button><button class="tab" data-tab="freediving" role="tab">Freediving</button><button class="tab" data-tab="snorkeling" role="tab">Snorkeling</button><button class="tab" data-tab="scuba" role="tab">Scuba Diving</button></div>
+<section class="grid"><div class="card activity" id="activityCard" role="tabpanel"></div>
+<div class="card full"><h2>Saved spots & preferences</h2><div class="locationline"><div><strong>Favorite locations</strong><div class="muted" style="font-size:12px">Saved only on this device.</div><div class="favlist" id="favorites"><span class="empty">No favorites saved yet.</span></div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><label class="muted">Wave / wind units<br><select class="field" id="distance"><option value="ft">Feet</option><option value="m">Meters</option></select></label><label class="muted">Temperature<br><select class="field" id="temp"><option value="F">°F</option><option value="C">°C</option></select></label></div></div></div></section>
+<footer>Ocean is for Everybody is an educational estimate, not a marine forecast, dive briefing, lifeguard report, or safety guarantee. Conditions can change rapidly. Check local advisories, surf reports, currents, marine warnings, visibility in person, and your training before entering the water. Never dive alone; do not enter if conditions exceed your ability. NOAA tide data may be unavailable outside supported US stations.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const state={lat:33.7445,lon:-118.387,place:"Rancho Palos Verdes, California",marine:null,weather:null,tides:[],tab:"spearfishing",favorites:JSON.parse(localStorage.getItem("ocean-favorites")||"[]"),distance:localStorage.getItem("ocean-distance")||"ft",temp:localStorage.getItem("ocean-temp")||"F"};
+const sample={marine:{hourly:{time:Array.from({length:168},(_,i)=>new Date(Date.now()+i*3600000).toISOString().slice(0,16)),wave_height:Array(168).fill(.8),wave_period:Array(168).fill(12),wave_direction:Array(168).fill(255),sea_surface_temperature:Array(168).fill(17)}},weather:{hourly:{time:Array.from({length:168},(_,i)=>new Date(Date.now()+i*3600000).toISOString().slice(0,16)),wind_speed_10m:Array(168).fill(10),wind_direction_10m:Array(168).fill(270),temperature_2m:Array(168).fill(20),precipitation:Array(168).fill(0)},daily:{time:Array.from({length:7},(_,i)=>new Date(Date.now()+i*86400000).toISOString().slice(0,10)),temperature_2m_max:Array(7).fill(21),temperature_2m_min:Array(7).fill(15),precipitation_sum:Array(7).fill(0)}}};
+const val=(a,i)=>a&&a[i]!=null?a[i]:null, round=x=>x==null?"—":Math.round(x*10)/10;
+const toF=c=>c*9/5+32,toC=f=>(f-32)*5/9,toFeet=m=>m*3.28084,toM=f=>f/3.28084;
+function unitTemp(c){return state.temp==="F"?Math.round(toF(c))+"°F":Math.round(c)+"°C"}
+function unitHeight(m){return state.distance==="ft"?round(toFeet(m))+" ft":round(m)+" m"}
+function compass(d){if(d==null)return"—";return ["N","NE","E","SE","S","SW","W","NW"][Math.round(d/45)%8]}
+function setStatus(s){$("status").textContent=s}
+function currentIndex(){const a=state.weather?.hourly?.time||[];let i=a.findIndex(t=>new Date(t)>=new Date());return Math.max(0,i)}
+async function loadData(){
+ setStatus("Loading free Open-Meteo marine and weather forecasts…");
+ const base=`latitude=${state.lat}&longitude=${state.lon}&timezone=auto&forecast_days=7`;
+ const urls=[
+ `https://marine-api.open-meteo.com/v1/marine?${base}&hourly=wave_height,wave_period,wave_direction,sea_surface_temperature`,
+ `https://api.open-meteo.com/v1/forecast?${base}&hourly=wind_speed_10m,wind_direction_10m,temperature_2m,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&past_days=1`
+ ];
+ const results=await Promise.allSettled(urls.map(u=>fetch(u).then(r=>{if(!r.ok)throw Error("API unavailable");return r.json()})));
+ state.marine=results[0].status==="fulfilled"?results[0].value:sample.marine;
+ state.weather=results[1].status==="fulfilled"?results[1].value:sample.weather;
+ const fallback=results.some(r=>r.status!=="fulfilled");
+ $("updated").textContent=(fallback?"Sample fallback data · ":"Live API data · ")+new Date().toLocaleString();
+ setStatus(fallback?"Some live data unavailable; sample values are shown for missing sources.":"Live forecast loaded. Marine values are model estimates, not a site observation.");
+ render();
+ await loadTides();
+}
+async function locate(lat,lon,name){
+ state.lat=lat;state.lon=lon;state.place=name||`${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+ $("place").textContent=state.place;$("todayTitle").textContent="Today at the water";
+ await loadData();
+}
+async function searchPlace(){
+ const q=$("search").value.trim();if(!q)return;
+ setStatus("Searching free geocoding…");
+ try{
+ const u="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=1&language=en&format=json";
+ const d=await fetch(u).then(r=>r.json());if(!d.results?.length)throw Error("No matching place found.");
+ const p=d.results[0];await locate(p.latitude,p.longitude,[p.name,p.admin1,p.country].filter(Boolean).join(", "));
+ }catch(e){setStatus(e.message+" Try a nearby city or ZIP code.");}
+}
+function render(){
+ const i=currentIndex(),m=state.marine.hourly,w=state.weather.hourly;
+ const h=val(m.wave_height,i),p=val(m.wave_period,i),wd=val(m.wave_direction,i),wind=val(w.wind_speed_10m,i),air=val(w.temperature_2m,i),water=val(m.sea_surface_temperature,i),rainArr=(w.precipitation||[]).slice(Math.max(0,i-24),i),rain=rainArr.reduce((a,b)=>a+(b||0),0);
+ const windFactor=wind||0, swellFactor=h||0;
+ const visMeters=Math.max(0.5,12- (swellFactor*3.1) - (windFactor*.12) - rain*1.8);
+ const visFeet=toFeet(visMeters);
+ let rating=visFeet<5?"Poor":visFeet<15?"Fair":visFeet<30?"Good":"Crystal Clear";
+ $("swell").textContent=unitHeight(h??.8);$("swellUnit").textContent=state.distance==="ft"?"significant wave height":"significant wave height";
+ $("period").textContent=round(p??12);$("wind").textContent=state.distance==="ft"?Math.round((wind??10)*.621371)+" mph":Math.round(wind??10)+" km/h";
+ $("windDir").textContent=compass(val(w.wind_direction_10m,i));$("water").textContent=unitTemp(water??17);$("waterUnit").textContent="sea surface";
+ $("air").textContent=unitTemp(air??20);$("airUnit").textContent="air temperature";
+ $("direction").textContent=compass(wd??255);$("rain").textContent=round(rain)+" mm";$("vis").textContent=state.distance==="ft"?Math.round(visFeet)+" ft":round(visMeters)+" m";$("visRating").textContent=rating+" · estimated";
+ renderDays();renderHours(i);renderActivity({h:h??.8,p:p??12,wind:wind??10,air:air??20,water:water??17,rain,visFeet});
+}
+function renderDays(){
+ const d=state.weather.daily,m=state.marine.hourly;
+ $("days").innerHTML=d.time.slice(0,7).map((day,i)=>{
+ const mi=Math.min(i*24,m.time.length-1),height=val(m.wave_height,mi);
+ return `<div class="dayrow"><strong>${new Date(day+"T12:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</strong><span>${unitTemp(val(d.temperature_2m_max,i)??21)} / ${unitTemp(val(d.temperature_2m_min,i)??15)}</span><span>${unitHeight(height??.8)} swell</span><span>${round(val(d.precipitation_sum,i)??0)} mm rain</span></div>`;
+ }).join("");
+}
+function renderHours(i){
+ const m=state.marine.hourly,w=state.weather.hourly;
+ $("hours").innerHTML=Array.from({length:24},(_,n)=>{let j=i+n,t=m.time[j]||w.time[j];return `<div class="hour">${t?new Date(t).toLocaleTimeString([],{hour:"numeric"}):"—"}<strong>${unitHeight(val(m.wave_height,j)??.8)}</strong><div>${round(val(m.wave_period,j)??12)} sec</div><div>Wind ${Math.round(val(w.wind_speed_10m,j)??10)}</div><div>${unitTemp(val(w.temperature_2m,j)??20)}</div></div>`}).join("");
+}
+function renderActivity(c){
+ const configs={
+ spearfishing:{name:"Spearfishing",tips:["Check local regulations, licensing, protected areas, and species rules.","Never dive alone; use a visible dive flag and stay clear of boat traffic.","Avoid hunting in poor visibility or when surge, current, or wind exceeds your ability."],suit:"Often 3–7 mm depending on water temperature, depth, and time in the water."},
+ freediving:{name:"Freediving",tips:["Never freedive alone; use direct, trained buddy supervision at the surface.","Avoid hyperventilation and repetitive deep dives without adequate recovery.","Cancel for poor visibility, strong current, surge, or uncertain conditions."],suit:"Often 3–5 mm; choose fit and thickness for water temperature and session length."},
+ snorkeling:{name:"Snorkeling",tips:["Choose a sheltered entry and stay within your swimming ability.","Use a brightly colored float where appropriate; watch for currents and boat traffic.","Do not enter if waves, surge, or visibility make navigation difficult."],suit:"Often 1–3 mm or a rash guard in warm water; thicker suits in colder water."},
+ scuba:{name:"Scuba Diving",tips:["Dive within certification, gas plan, depth limits, and buddy procedures.","Check currents, surf entry/exit, boat traffic, and local dive-site advisories.","Use a dive computer and complete a pre-dive buddy check; postpone if uncertain."],suit:"Often 5–7 mm in cool water; drysuit or thicker exposure protection may be needed in cold water."}
+ };
+ const a=configs[state.tab],periodRisk=c.p<8?2:0,waveRisk=c.h>1.5?2:c.h>.9?1:0,windRisk=c.wind>25?2:c.wind>15?1:0,rainRisk=c.rain>5?2:c.rain>1?1:0,visRisk=c.visFeet<5?3:c.visFeet<15?2:c.visFeet<30?1:0;
+ const score=Math.max(1,Math.min(10,10-periodRisk-waveRisk-windRisk-rainRisk-visRisk));
+ const level=score>=7?"Go":score>=4?"Caution":"No-Go",cls=score>=7?"go":score>=4?"caution":"nogo";
+ const rationale=score>=7?"Model indicators look relatively favorable, but verify conditions at the site.":score>=4?"One or more conditions deserve extra caution; reassess locally before entering.":"Model indicators suggest challenging conditions. Postpone unless a qualified local assessment confirms otherwise.";
+ $("activityCard").innerHTML=`<div class="activity-head"><div><div class="muted">${a.name} conditions estimate</div><h2 style="margin:3px 0">Activity outlook</h2></div><span class="badge ${cls}">${level.toUpperCase()}</span></div><div class="two" style="margin-top:12px"><div><div class="score">${score}<small> / 10</small></div><div class="muted">Conditions score · indicative only</div></div><div><strong>${rationale}</strong><p class="muted" style="font-size:12px">Score considers swell, period, wind, recent rainfall and estimated visibility. It does not measure currents, hazards, surf-zone conditions, or diver readiness.</p></div></div><div class="two" style="margin-top:12px"><div><h3>Safety checklist</h3><ul>${a.tips.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h3>Wetsuit guidance</h3><p>${a.suit}</p><p class="muted" style="font-size:12px">Personal cold tolerance, depth, activity level, exposure time, and local water temperature matter. This is general guidance, not a thermal-safety assessment.</p></div></div>`;
+}
+async function loadTides(){
+ $("tideNote").textContent="Looking for a nearby NOAA tide station…";
+ try{
+ const meta=await fetch("https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=tidepredictions&units=english&expand=details").then(r=>r.json());
+ const stations=(meta.stations||[]).filter(s=>s.lat&&s.lng);
+ if(!stations.length)throw Error("No stations listed");
+ stations.sort((a,b)=>dist(a)-dist(b));const st=stations[0];
+ const now=new Date(),date=now.toISOString().slice(0,10).replaceAll("-","");
+ const url=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=${date}&range=24&station=${st.id}&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json`;
+ const data=await fetch(url).then(r=>r.json());if(!data.predictions?.length)throw Error("No predictions");
+ state.tides=data.predictions;const highs=data.predictions.filter(x=>x.type==="H"),lows=data.predictions.filter(x=>x.type==="L");
+ const fmt=x=>x?new Date(x.t).toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"})+" · "+(state.distance==="ft"?x.v+" ft":round(Number(x.v)*.3048)+" m"):"Unavailable";
+ $("high").textContent=fmt(highs.find(x=>new Date(x.t)>now));$("low").textContent=fmt(lows.find(x=>new Date(x.t)>now));
+ const vals=data.predictions.map(x=>Number(x.v));drawTide(vals);$("tideNote").textContent=`NOAA predictions · ${st.name} (${st.id}); nearest listed station, not necessarily the closest usable site.`;
+ }catch(e){$("high").textContent="Unavailable";$("low").textContent="Unavailable";$("tideNote").textContent="NOAA tide predictions could not be loaded for a nearby station. Check local tide tables."}
+ function dist(s){return (s.lat-state.lat)**2+(s.lng-state.lon)**2}
+}
+function drawTide(vals){if(!vals.length)return;const min=Math.min(...vals),max=Math.max(...vals),pts=vals.map((v,i)=>`${i/(vals.length-1)*500},${105-(v-min)/(max-min||1)*80}`).join(" ");$("tideChart").innerHTML=`<polyline points="${pts}" fill="none" stroke="#20c6b4" stroke-width="3"/>`}
+function saveFav(){if(!state.favorites.some(f=>f.name===state.place)){state.favorites.push({name:state.place,lat:state.lat,lon:state.lon});localStorage.setItem("ocean-favorites",JSON.stringify(state.favorites));renderFavs()}}
+function renderFavs(){$("favorites").innerHTML=state.favorites.length?state.favorites.map((f,i)=>`<button class="fav" data-fav="${i}">${f.name} ↗</button>`).join(""):'<span class="empty">No favorites saved yet.</span>';document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const f=state.favorites[+b.dataset.fav];locate(f.lat,f.lon,f.name)})}
+$("searchBtn").onclick=searchPlace;$("search").addEventListener("keydown",e=>{if(e.key==="Enter")searchPlace()});
+$("gpsBtn").onclick=()=>{if(!navigator.geolocation){setStatus("Location is not supported by this browser.");return}setStatus("Requesting your location…");navigator.geolocation.getCurrentPosition(p=>locate(p.coords.latitude,p.coords.longitude,"Your current location"),e=>setStatus("Could not access location. Allow location permission or search for a beach manually."),{enableHighAccuracy:true,timeout:12000})};
+$("favBtn").onclick=saveFav;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));state.tab=b.dataset.tab;render()});
+$("distance").value=state.distance;$("temp").value=state.temp;
+$("distance").onchange=e=>{state.distance=e.target.value;localStorage.setItem("ocean-distance",state.distance);render();loadTides()};
+$("temp").onchange=e=>{state.temp=e.target.value;localStorage.setItem("ocean-temp",state.temp);render();loadTides()};
+renderFavs();renderActivity({h:.8,p:12,wind:10,rain:0,visFeet:25});
+if(navigator.geolocation){
+ setStatus("Detecting your location…");
+ navigator.geolocation.getCurrentPosition(
+  p=>locate(p.coords.latitude,p.coords.longitude,"Your current location"),
+  ()=>locate(state.lat,state.lon,state.place),
+  {enableHighAccuracy:true,timeout:10000,maximumAge:300000}
+ );
+}else{locate(state.lat,state.lon,state.place)}
+</script></body></html>
